@@ -119,7 +119,7 @@ const ConnectionTable = ({ selectedFilter, selectedConnectionId, updateUrlWithCo
   const [statusFilter, setStatusFilter] = useState();
   const [kindFilter, setKindFilter] = useState();
   const [useUpdateConnectionMutator] = useUpdateConnectionMutation();
-  const [useUpdateConnectionByIdMutator] = useUpdateConnectionByIdMutation();
+  const [updateConnectionByIdMutator] = useUpdateConnectionByIdMutation();
   const [addConnectionToEnvironmentMutator] = useAddConnectionToEnvironmentMutation();
   const [removeConnectionFromEnvMutator] = useRemoveConnectionFromEnvironmentMutation();
   const [saveEnvironmentMutator] = useSaveEnvironmentMutation();
@@ -380,7 +380,7 @@ const ConnectionTable = ({ selectedFilter, selectedConnectionId, updateUrlWithCo
     const connection = filteredConnections[rowData.rowIndex];
 
     try {
-      await useUpdateConnectionByIdMutator({
+      await updateConnectionByIdMutator({
         connectionId: connection.id,
         body: {
           ...connection,
